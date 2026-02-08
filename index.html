@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Expense Project</title>
+    <style>
+        
+        body {
+            font-family: sans-serif;
+            background-color: #e5e5e5;
+            text-align: center;
+        }
+
+        #box {
+            background-color: white;
+            width: 300px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 2px solid black;
+        }
+
+        input {
+            margin-bottom: 5px;
+            width: 90%;
+        }
+
+        #add-btn {
+            background-color: lightgreen;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        #list-container {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .expense-item {
+            border-bottom: 1px solid gray;
+            padding: 5px 0;
+        }
+
+        .del-btn {
+            color: red;
+            float: right;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #total-area {
+            margin-top: 15px;
+            font-weight: bold;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="box">
+        <h2>Expense Tracker</h2>
+        
+        <input type="text" id="nameInput" placeholder="Item name..."><br>
+        <input type="number" id="priceInput" placeholder="Price..."><br>
+        
+        <select id="catInput">
+            <option>Food</option>
+            <option>Rent</option>
+            <option>Medical</option>
+        </select><br>
+
+        <button id="add-btn" onclick="addItem()">Add Expense</button>
+
+        <div id="list-container">
+            </div>
+
+        <div id="total-area">
+            Total: $<span id="totalNum">0</span>
+        </div>
+    </div>
+
+    <script>
+        
+        var myExpenses = [];
+        var total = 0;
+
+        function addItem() {
+            var n = document.getElementById("nameInput").value;
+            var p = document.getElementById("priceInput").value;
+            var c = document.getElementById("catInput").value;
+
+            
+            if (n == "" || p == "") {
+                alert("Fill in all boxes!");
+            } else {
+                
+                var info = {
+                    itemName: n,
+                    itemPrice: p,
+                    itemCat: c
+                };
+
+                myExpenses.push(info);
+                
+                
+                document.getElementById("nameInput").value = "";
+                document.getElementById("priceInput").value = "";
+
+                showList();
+            }
+        }
+
+        function showList() {
+            var content = "";
+            total = 0;
+
+          
+            for (var i = 0; i < myExpenses.length; i++) {
+                content += "<div class='expense-item'>" + 
+                           myExpenses[i].itemName + " - $" + myExpenses[i].itemPrice + 
+                           " <span class='del-btn' onclick='removeItem(" + i + ")'>Delete</span>" +
+                           "</div>";
+                
+                
+                total = total + Number(myExpenses[i].itemPrice);
+            }
+
+            document.getElementById("list-container").innerHTML = content;
+            document.getElementById("totalNum").innerText = total;
+        }
+
+        function removeItem(index) {
+            
+            myExpenses.splice(index, 1);
+            
+            showList();
+              
+        }
+    </script>
+</body>
+</html>
